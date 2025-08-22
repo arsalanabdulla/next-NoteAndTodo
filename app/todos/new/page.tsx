@@ -30,8 +30,8 @@ export default function NewTodoPage() {
     await addTodo({
       title,
       description,
-      categoryId: categoryId || null,
-      dueDate: dueDate || null,
+      categoryId: categoryId,
+      dueDate: dueDate,
       isDone:false,
     });
 

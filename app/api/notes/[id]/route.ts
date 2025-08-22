@@ -53,10 +53,10 @@ export async function GET(
 
 export async function DELETE(
   req: Request,
-  { params }: { params: { id: string } }
+  context: { params: Promise<{ id: string }> }
 ) {
   try {
-    // Extract token from cookie
+    const { id } = await context.params; // ✅ await params
     const cookieHeader = req.headers.get("cookie") || "";
     const match = cookieHeader.match(/(^|;)\s*token=([^;]+)/); // single backslash
     const token = match ? match[2] : null;
@@ -71,7 +71,7 @@ export async function DELETE(
 
     await connectDB();
     const deleted = await Note.findOneAndDelete({
-      _id: params.id,
+      _id: id,
       userId: user._id,
     });
 
@@ -91,9 +91,10 @@ export async function DELETE(
 
 export async function PUT(
   req: Request,
-  { params }: { params: { id: string } }
+  context: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await context.params; // ✅ await params
     // Extract token from cookie
     const cookieHeader = req.headers.get("cookie") || "";
     const match = cookieHeader.match(/(^|;)\s*token=([^;]+)/); // single backslash
@@ -111,7 +112,7 @@ export async function PUT(
     const body = await req.json();
 
     const updated = await Note.findOneAndUpdate(
-      { _id: params.id, userId: user._id },
+      { _id: id, userId: user._id },
       body,
       { new: true }
     ).populate("categoryId", "name color");
