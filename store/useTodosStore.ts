@@ -17,7 +17,7 @@ interface Todoo {
   description: string;
   isDone: boolean;
   dueDate: string | null;
-  categoryId: ICategory | string | null; // populated with category
+  categoryId: ICategory | string; // populated with category
   createdAt?: string;
 }
 

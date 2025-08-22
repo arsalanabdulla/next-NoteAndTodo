@@ -44,7 +44,7 @@ export default function NewTodoPage() {
     await updateTodo(id,{
       title,
       description,
-      categoryId: categoryId || null,
+      categoryId: categoryId,
       dueDate: dueDate || null,
       isDone:isDone,
     });

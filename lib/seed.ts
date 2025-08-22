@@ -1,15 +1,13 @@
 import mongoose from "mongoose";
-import bcrypt from "bcrypt";
-import User from "@/models/user";
 import Note from "@/models/note";
 import Todo from "@/models/todo";
 import Category from "@/models/category";
 
-const SALT_ROUNDS = 10;
-
 export async function seed() {
   try {
-    await mongoose.connect("mongodb+srv://DoNoteAppAdmin:l9oZUkdR91WZ3SIp@cluster0.cdglh43.mongodb.net/DoNoteDB");
+    await mongoose.connect(
+      "mongodb+srv://DoNoteAppAdmin:l9oZUkdR91WZ3SIp@cluster0.cdglh43.mongodb.net/DoNoteDB"
+    );
     console.log("✅ Connected to MongoDB");
 
     // Clear existing data

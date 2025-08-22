@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { authEmail } from "@/lib/auth";
 import Note from "@/models/note";
 import { connectDB } from "@/lib/db";
+import {} from "@/models/category";
 
 interface AppError {
   message: string;
